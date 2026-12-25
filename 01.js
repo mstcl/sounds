@@ -1,6 +1,6 @@
 // dub choon, hard to resist going full Burial on this
 
-const cpm = 30;
+const cpm = 30
 
 // sticking to triads here, it sounds kinda housy
 // maybe real keys are better but i dig it
@@ -26,7 +26,7 @@ let accordion = n("<[4@4 5@4] ~ [4@4 0@4] ~>")
 
 // classic bass line, the last note can be sustained for longer
 // but i'm keeping it clean
-let bass = n("<[0 ~ 0!2 <4 2> ~ <4 2>!2] [3 2 1 ~!4]>")
+let bass = n("<[0 ~ 0!2 <4 2> ~ <4 2>!2] [3 2 1@1.5 ~!5]>")
 .scale("C2:minor").sound("sine,triangle")
 .lpf(1800).lpe(1)
 .postgain(1.2)
@@ -45,32 +45,32 @@ let section00 = stack(
 let section01 = stack(
   chords,
   drums
-);
+)
 
 let section02 = stack(
   chords,
   drums,
   bass
-);
+)
 
 let section03 = stack(
   chords,
   drums,
   bass.postgain(2.2)
-);
+)
 
 let section04 = stack(
   chords,
   drums.room(.15),
   bass.postgain(2.2),
   accordion
-);
+)
 
 let end = stack(
   chords.lpf(600),
   drums.room(.2).postgain(0.7),
   accordion
-);
+)
 
 arrange(
   [4,  section00],
@@ -79,5 +79,4 @@ arrange(
   [8,  section03],
   [16, section04],
   [8,  end]
-).cpm(cpm);
-
+).cpm(cpm)
