@@ -13,6 +13,7 @@ let chords = n("[~ [<[0,4,9]!2 [0,5,10]!2> ~]]*2")
 let drums = sound("bd rim").bank("RolandTR707")
 .delay(".5")
 .lpf("500 4000").lpa("<.5 .25 .1 .01>/4").lpe("<4 2 1 0 -1 -2 -4>/4")
+.room(.1)
 .postgain(rand.range(1.6,1.8))
 
 // dreamy nostaglic stuff, the clip is key
@@ -20,7 +21,7 @@ let accordion = n("<[4@4 5@4] ~ [4@4 0@4] ~>")
 .scale("C4:minor").sound("gm_accordion:2")
 .clip(1.5)
 .lpf(rand.range(1200,1600)).lpa(0.25).lpe(1.5).lpd(0.8)
-.room(2)
+.room(1)
 .postgain(rand.range(0.15,0.25))
 
 // classic bass line, the last note can be sustained for longer
@@ -60,7 +61,7 @@ let section03 = stack(
 
 let section04 = stack(
   chords,
-  drums.room(.1),
+  drums.room(.15),
   bass.postgain(2.2),
   accordion
 );
@@ -79,3 +80,4 @@ arrange(
   [16, section04],
   [8,  end]
 ).cpm(cpm);
+
