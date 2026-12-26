@@ -1,0 +1,21 @@
+let bass = n("0!4").s("bd").bank("RolandTR909")
+.scale("A1:major")
+.lpf("[500 700]*2")
+.lpa(.1).lpe(.8)
+.room(.1)
+
+let hihat01 = s("[hh:0!3 <hh:0 hh:2>]*4").bank("RolandTR909")
+.lpf(rand.range(1700,2000)).lpa(.1).lpe(.25)
+.room(.1)
+
+let section00 = stack(bass,hihat01 )
+
+let section01 = stack(
+  bass,
+  hihat01.s("[hh:1!3 <hh:1 oh:2>]*4")
+)
+
+arrange(
+  [8, section00],
+  [8, section01],
+).cpm(30)
